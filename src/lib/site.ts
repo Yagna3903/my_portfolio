@@ -18,3 +18,6 @@ export const social = (title: string, description: string) => ({
     },
   ],
 });
+
+/** The browser's own bar on phones, matched to the top of the home page. */
+export const barColor = { light: "#1532e0", dark: "#080c33" };

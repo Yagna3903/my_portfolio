@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Mona_Sans } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/content/portfolio";
-import { social } from "@/lib/site";
+import { barColor, social } from "@/lib/site";
 import "./globals.css";
 
 const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona", display: "swap" });
@@ -30,7 +30,12 @@ const person = {
   sameAs: [profile.linkedin, profile.github],
 };
 
-export const viewport: Viewport = { themeColor: "#1532e0" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: barColor.light },
+    { media: "(prefers-color-scheme: dark)", color: barColor.dark },
+  ],
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

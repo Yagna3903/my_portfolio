@@ -16,6 +16,7 @@
 /* Phones and tablets: name, words, portrait, facts. */
 .frame {
   position: relative;
+  isolation: isolate;
   padding-top: 96px;
 }
 .name {
@@ -35,6 +36,35 @@
   position: relative;
   height: min(108vw, 620px);
   margin-top: 12px;
+}
+/* In dark mode one lamp stays on behind the portrait, so dark hair still stands out. */
+@media screen and (forced-colors: none) {
+  :global(.dark) .stage::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 36%;
+    left: 50%;
+    height: 150%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(
+      closest-side,
+      #2a48ff,
+      rgb(27 55 232 / 0.94) 28%,
+      rgb(24 50 220 / 0.62) 50%,
+      rgb(22 46 205 / 0.26) 72%,
+      rgb(22 46 205 / 0.07) 88%,
+      transparent
+    );
+    animation: lamp 0.8s ease-out;
+  }
+}
+@keyframes lamp {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
 }
 .portrait {
   position: absolute;
@@ -59,7 +89,7 @@
 }
 @media screen {
   .facts {
-    background: #0d23ae;
+    background: var(--panel);
   }
 }
 .facts li:first-child {
@@ -137,8 +167,9 @@
     height: var(--figure);
     margin: 0;
   }
-  .portrait {
-    left: 0;
+  .portrait,
+  .stage::before {
+    left: 0 !important;
   }
   .intro,
   .facts {

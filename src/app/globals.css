@@ -14,6 +14,7 @@
 /*
  * The site has three grounds: paper, cobalt and ink. Each sets the same variables,
  * so any component works on any of them. On a printed page they are all paper.
+ * Every ground has its own dark version, so the light and dark button changes whatever is on screen.
  */
 .tone-paper,
 .tone-cobalt,
@@ -45,29 +46,54 @@
     --lit: #ffffff;
     --lit-fg: #0b1f9e;
     --lit-soft: #3a4db8;
+    --flow: #ffffff;
+    --panel: #0d23ae;
   }
-  .tone-ink,
-  .dark .tone-paper {
+  /* In dark mode the blue wall goes dark, and the blue becomes the light. */
+  .dark .tone-cobalt {
+    --bg: #080c33;
+    --soft: #b6c0f3;
+    --line: #2b3787;
+    --node: #121a58;
+    --node-line: #4a5cce;
+    --wire: #6476e4;
+    --lit: #3f5bff;
+    --flow: #93a4ff;
+    --panel: #10174f;
+  }
+  .tone-ink {
+    --bg: #1a2145;
+    --fg: #f3f5fb;
+    --soft: #b0bada;
+    --line: #343f70;
+    --accent: #9dacff;
+    --node: #252e5a;
+    --node-line: #5665a6;
+    --wire: #7080c0;
+    --lit: #4560ff;
+  }
+  .dark .tone-paper,
+  .dark .tone-ink {
+    --bg: #0d101a;
     --fg: #f3f5fb;
     --soft: #a2abbe;
     --line: #252b3b;
     --accent: #93a4ff;
+    --node: #161b2a;
     --node-line: #465070;
     --wire: #5b678c;
     --lit: #3f5bff;
-    --lit-fg: #ffffff;
-    --lit-soft: #ffffff;
-  }
-  .tone-ink {
-    --bg: #090b12;
-    --node: #131826;
-  }
-  .dark .tone-paper {
-    --bg: #0d101a;
-    --node: #161b2a;
   }
   .dark .tone-ink {
     --bg: #05060b;
+    --node: #131826;
+  }
+  /* A lit box holds white text wherever the ground is dark. */
+  .tone-ink,
+  .dark .tone-paper,
+  .dark .tone-cobalt {
+    --lit-fg: #ffffff;
+    --lit-soft: #ffffff;
   }
 }
 

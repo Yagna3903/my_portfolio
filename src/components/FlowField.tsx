@@ -37,6 +37,7 @@ export function FlowField({ around, className }: FlowFieldProps) {
     let visible = true;
     let width = 0;
     let height = 0;
+    let color = "";
 
     const build = () => {
       const box = canvas.getBoundingClientRect();
@@ -96,17 +97,19 @@ export function FlowField({ around, className }: FlowFieldProps) {
 
     const draw = (time: number) => {
       g.clearRect(0, 0, width, height);
+      g.strokeStyle = color;
       for (const line of lines) {
         g.setLineDash([]);
         g.lineWidth = 1;
-        g.strokeStyle = "rgba(255,255,255,0.17)";
+        g.globalAlpha = 0.17;
         g.stroke(line.path);
         g.setLineDash([line.length, line.gap]);
         g.lineDashOffset = -((time / 1000) * line.speed + line.phase);
         g.lineWidth = 1.5;
-        g.strokeStyle = "rgba(255,255,255,0.8)";
+        g.globalAlpha = 0.8;
         g.stroke(line.path);
       }
+      g.globalAlpha = 1;
       if (width) {
         g.globalCompositeOperation = "destination-out";
         g.drawImage(quiet, 0, 0, width, height);
@@ -117,6 +120,7 @@ export function FlowField({ around, className }: FlowFieldProps) {
 
     const restart = () => {
       cancelAnimationFrame(frame);
+      color = getComputedStyle(canvas).color;
       frame = requestAnimationFrame(draw);
     };
     const rebuild = () => {
@@ -128,15 +132,18 @@ export function FlowField({ around, className }: FlowFieldProps) {
       visible = entries[entries.length - 1].isIntersecting;
       if (visible) restart();
     });
+    const theme = new MutationObserver(restart);
     resize.observe(canvas);
     watch.observe(canvas);
+    theme.observe(document.documentElement, { attributeFilter: ["class"] });
     document.fonts.ready.then(rebuild);
     return () => {
       cancelAnimationFrame(frame);
       resize.disconnect();
       watch.disconnect();
+      theme.disconnect();
     };
   }, [x, y, rx, ry]);
 
-  return <canvas ref={ref} aria-hidden="true" className={cn("print:hidden", className)} />;
+  return <canvas ref={ref} aria-hidden="true" className={cn("text-[var(--flow)] print:hidden", className)} />;
 }
