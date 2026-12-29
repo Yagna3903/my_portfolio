@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "deploy": "next build && gh-pages -d out -t"
+    "deploy": "next build && gh-pages -d out -t",
+    "use-old-site": "node scripts/switch-site.mjs old",
+    "use-new-site": "node scripts/switch-site.mjs new"
   },
   "dependencies": {
     "clsx": "^2.1.1",

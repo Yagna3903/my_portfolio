@@ -42,6 +42,19 @@ Copy the Sugar Cubed Creations entry in `personalProjects` and change the text. 
 
 Save it as `public/assets/Yagna_Patel_Resume.pdf`. The download links appear only when that file exists.
 
+## Switch between this site and the old one
+
+The previous design, version 2, is saved ready to serve on the `site-v2` branch.
+
+| To show | Run |
+| --- | --- |
+| The old site | `npm run use-old-site` |
+| This site | `npm run use-new-site` |
+
+Each command waits until the change is live, which takes about a minute. Nothing is deleted either way. They need the [GitHub CLI](https://cli.github.com), signed in.
+
+While the old site is showing, `npm run deploy` still publishes new work, but visitors see it only after you switch back. The source of the old site is the `v2.0.0` tag.
+
 ## Where things are
 
 | Folder | What it holds |
@@ -50,6 +63,7 @@ Save it as `public/assets/Yagna_Patel_Resume.pdf`. The download links appear onl
 | `src/components` | Page sections |
 | `src/app` | Pages, colours and type |
 | `src/assets` | Images used by the page |
+| `scripts` | The commands that switch between the two sites |
 | `public` | Files served as they are: the resume and the picture shown when a link is shared |
 
 GitHub Pages serves the site from `/my_portfolio`. That is set in `next.config.ts` for production builds only.
