@@ -1,0 +1,7 @@
+:HL["/my_portfolio/_next/static/chunks/1y6m20_f1i1fx.css","style"]
+:HL["/my_portfolio/_next/static/media/6ebe0aef87bfe15f-s.p.1zjat_zsa1d11.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/my_portfolio/_next/static/chunks/29pn7ch0tqm2k.css","style"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"voice-chat-assistant","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":262240,"c":"$Q2"}]]
+0:{"b":"4q1cRFm0rvSaHgtNdNTBt","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}

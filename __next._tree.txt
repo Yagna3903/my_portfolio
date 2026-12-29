@@ -1,4 +1,6 @@
-:HL["/my_portfolio/_next/static/chunks/c8d5ddf66aa39eac.css","style"]
-:HL["/my_portfolio/_next/static/media/1b99372b3eaef0c8-s.p.758e15a8.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/my_portfolio/_next/static/media/83afe278b6a6bb3c-s.p.3a6ba036.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"buildId":"CoE27A0DOKA-SBthJphVb","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+:HL["/my_portfolio/_next/static/chunks/1y6m20_f1i1fx.css","style"]
+:HL["/my_portfolio/_next/static/media/6ebe0aef87bfe15f-s.p.1zjat_zsa1d11.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/my_portfolio/_next/static/chunks/29pn7ch0tqm2k.css","style"]
+:HL["/my_portfolio/_next/static/media/portrait.165wa2p704swv.webp","image",{"imageSrcSet":"/my_portfolio/_next/static/media/portrait-small.2xsnjrxxzsmjc.webp 760w, /my_portfolio/_next/static/media/portrait.165wa2p704swv.webp 1226w","imageSizes":"(min-width: 1000px) 45vw, 88vw","fetchPriority":"high"}]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"4q1cRFm0rvSaHgtNdNTBt","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
