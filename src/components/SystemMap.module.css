@@ -1,0 +1,441 @@
+.root {
+  container-type: inline-size;
+}
+.scene {
+  perspective: 2600px;
+}
+/* --t runs from 1 (lying back in space) to 0 (facing the reader). */
+.sheet {
+  position: relative;
+  --t: 0;
+  print-color-adjust: exact;
+  break-inside: avoid;
+}
+.wide {
+  --u: calc(100cqw / 1280);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--t) * 52deg)) rotateZ(calc(var(--t) * -26deg)) scale(calc(1 - var(--t) * 0.2));
+}
+/* Reaches a little into the page margins on small phones, to keep the text readable. */
+.tall {
+  --w: min(100cqw + 24px, 430px);
+  --u: calc(var(--w) / 360);
+  display: none;
+  width: var(--w);
+  margin-inline: calc((100% - var(--w)) / 2);
+}
+
+.wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Firefox draws this layer in the wrong place inside a 3D parent unless it has a transform of its own. */
+  transform: translateZ(0);
+}
+.wire {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.75;
+  transition: stroke 0.35s, stroke-width 0.35s;
+}
+.wire[data-on] {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+.pulse {
+  fill: none;
+  stroke: var(--bg);
+  stroke-width: 3.5;
+  stroke-dasharray: 5 20;
+  animation: travel 0.9s linear infinite;
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -25;
+  }
+}
+.arrow {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.35s;
+}
+.arrow[data-on] {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.group,
+.node,
+.footprint {
+  position: absolute;
+  border-radius: calc(12 * var(--u));
+}
+.group {
+  border: 1.5px solid var(--line);
+}
+.group span {
+  position: absolute;
+  left: calc(22 * var(--u));
+  top: calc(15 * var(--u));
+  font-size: max(13px, calc(15.5 * var(--u)));
+  font-weight: 560;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--soft);
+}
+/* The lifted boxes would cover the labels, so they appear as the drawing turns flat. */
+.wide .group span {
+  opacity: calc(1 - var(--t) * 4);
+}
+.group small {
+  font-size: inherit;
+  font-weight: 420;
+}
+.wide .group small {
+  display: block;
+}
+.tall .group small {
+  margin-left: 0.6em;
+}
+/* A dot marks what I built. */
+.mine {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.node .mine {
+  position: absolute;
+  top: calc(15 * var(--u));
+  right: calc(15 * var(--u));
+  width: calc(10 * var(--u));
+  height: calc(10 * var(--u));
+  margin: 0;
+}
+.node[data-state="on"] .mine {
+  background: var(--lit-fg);
+}
+/* A dashed outline stays on the page while the box lifts off it. */
+.footprint {
+  border: 1.5px dashed var(--wire);
+  opacity: calc(var(--t) * 0.9);
+}
+.node {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(6 * var(--u));
+  padding: calc(13 * var(--u)) calc(15 * var(--u)) calc(12 * var(--u));
+  background: var(--node);
+  border: 1.5px solid var(--node-line);
+  color: var(--fg);
+  transition: background 0.35s, border-color 0.35s, color 0.35s, opacity 0.35s;
+}
+.wide .node {
+  transform: translateZ(calc(var(--t) * 74px));
+}
+.node svg {
+  width: calc(25 * var(--u));
+  height: calc(25 * var(--u));
+  flex: none;
+  stroke-width: 1.7;
+}
+.node b {
+  display: block;
+  font-weight: 620;
+  font-size: calc(17.5 * var(--u));
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+.node small {
+  display: block;
+  margin-top: calc(2 * var(--u));
+  font-size: calc(14.5 * var(--u));
+  line-height: 1.25;
+  color: var(--soft);
+  transition: color 0.35s;
+}
+.tall .node {
+  padding: calc(11 * var(--u)) calc(12 * var(--u)) calc(10 * var(--u));
+}
+.tall .node svg {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+}
+.tall .node b {
+  font-size: max(12px, calc(14.5 * var(--u)));
+}
+.tall .node small {
+  font-size: max(10.4px, calc(12.6 * var(--u)));
+}
+.node[data-state="on"] {
+  background: var(--lit);
+  border-color: var(--lit);
+  color: var(--lit-fg);
+}
+.node[data-state="on"] small {
+  color: var(--lit-soft);
+}
+.node[data-state="seen"] {
+  border-color: var(--accent);
+}
+.chip {
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: calc(9 * var(--u));
+  padding: 0 !important;
+  border-radius: calc(8 * var(--u));
+}
+.chip b {
+  font-size: calc(15 * var(--u)) !important;
+  font-weight: 560;
+}
+.chip svg {
+  width: calc(20 * var(--u)) !important;
+  height: calc(20 * var(--u)) !important;
+}
+.faint {
+  background: transparent;
+  border-style: dashed;
+  color: var(--soft);
+}
+
+/* Phones: tabs, drawing, then a caption that stays at the bottom of the screen while the drawing scrolls past. */
+.wide {
+  display: none;
+}
+.tall {
+  display: block;
+}
+.flows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+}
+.flows button {
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  font-weight: 580;
+  text-align: left;
+  color: var(--soft);
+}
+.flows button:hover {
+  color: var(--fg);
+}
+.flows button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--fg);
+}
+.key {
+  margin-block: 14px 16px;
+  font-size: 0.95rem;
+  font-weight: 560;
+  color: var(--soft);
+}
+.caption {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 24px;
+  margin-inline: -20px;
+  padding: 0 20px 12px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.words {
+  min-height: 6.5rem;
+}
+.words p:first-child {
+  font-size: 1.2rem;
+}
+.words p + p {
+  max-width: 38em;
+  margin-top: 6px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--soft);
+}
+.steps {
+  display: flex;
+  gap: 8px;
+}
+.steps button {
+  flex: 1;
+  max-width: 120px;
+  height: 44px;
+  display: grid;
+  align-items: center;
+}
+.steps i {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.steps i::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.steps [data-state="seen"] i::after,
+.steps [data-state="on"] i::after {
+  transform: none;
+}
+.steps [data-state="on"][data-timed] i::after {
+  animation: fill var(--hold) linear both;
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.steps .play {
+  flex: none;
+  width: 44px;
+  justify-items: center;
+}
+.play svg {
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+}
+
+/* Windows high contrast mode removes background colours, so these need their own. */
+@media (forced-colors: active) {
+  .mine,
+  .steps i,
+  .steps i::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+  .steps i {
+    background: GrayText;
+  }
+  .node[data-state="on"] {
+    outline: 3px solid Highlight;
+  }
+}
+@media print {
+  .wide {
+    --t: 0 !important;
+  }
+}
+
+/* On a very short screen the caption would cover half the drawing. */
+@media (max-height: 480px) {
+  .caption {
+    position: static;
+  }
+}
+
+/* Tablets, and phones on their side: drawing on the left, words beside it. */
+@container (min-width: 600px) {
+  .layout {
+    display: grid;
+    grid-template: "scene flows" auto "scene key" auto "scene caption" 1fr / min(56cqw, 430px) minmax(0, 1fr);
+    column-gap: clamp(24px, 5cqw, 40px);
+  }
+  .tall {
+    --w: min(56cqw, 430px);
+  }
+  .stage {
+    display: contents;
+  }
+  .scene {
+    grid-area: scene;
+  }
+  .flows {
+    grid-area: flows;
+    flex-direction: column;
+    margin: 0;
+  }
+  .key {
+    grid-area: key;
+  }
+  .caption {
+    grid-area: caption;
+    align-self: start;
+    position: sticky;
+    top: 96px;
+    bottom: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .words p:first-child {
+    font-size: min(1.9rem, 5.6cqw);
+  }
+  .words p + p {
+    font-size: 1.1rem;
+  }
+}
+
+/* Desktops: the whole system across the page, with the words underneath. */
+@container (min-width: 1080px) {
+  .wide {
+    display: block;
+  }
+  .tall {
+    display: none;
+  }
+  .layout {
+    grid-template: "scene scene" auto "flows caption" auto / minmax(0, 4fr) minmax(0, 8fr);
+    gap: 26px clamp(24px, 4vw, 56px);
+  }
+  .flows {
+    gap: 0;
+  }
+  .flows button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    border: 0;
+    border-top: 1px solid var(--line) !important;
+  }
+  .flows button:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .flows button::before {
+    content: "";
+    width: 0;
+    height: 3px;
+    background: var(--accent);
+    transition: width 0.3s, margin 0.3s;
+  }
+  .flows button[aria-pressed="true"]::before {
+    width: 28px;
+    margin-right: 14px;
+  }
+  .key {
+    grid-area: caption;
+    justify-self: end;
+    z-index: 1;
+    margin: 0;
+    line-height: 44px;
+  }
+  .caption {
+    position: static;
+    background: none;
+  }
+  .words {
+    min-height: 6.6rem;
+  }
+  .words p:first-child {
+    font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+  }
+  .words p + p {
+    font-size: 1.15rem;
+  }
+}

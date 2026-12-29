@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yagna Patel, AI Software Engineer
 
-## Getting Started
+My portfolio: https://yagna3903.github.io/my_portfolio/
 
-First, run the development server:
+It is a static site built with Next.js, React, TypeScript and Tailwind CSS, hosted on GitHub Pages.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build    # writes the finished site to out/
+npm run deploy   # builds, then publishes out/ to the gh-pages branch
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All the words are in `src/content/portfolio.ts`. The page updates itself from that file, so most changes don't touch a component.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change | Edit |
+| --- | --- |
+| Name, title, intro, about, links | `profile` |
+| The three facts beside the portrait | `highlights` |
+| A job | `jobs`, newest first. Leave out `end` for a current job |
+| A personal project | `personalProjects` |
+| A small project with just a link | `moreProjects` |
+| A client project with its own page | `caseStudies` |
+| Skills, certifications, education | `skills`, `certifications`, `education`, `leadership` |
+| Client and product names | `names`, near the top |
 
-## Learn More
+### Add a personal project
 
-To learn more about Next.js, take a look at the following resources:
+Copy the Sugar Cubed Creations entry in `personalProjects` and change the text. Put a screenshot in `src/assets/`, import it at the top of the file, and use it in `picture` with a description and a background colour.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Add a client project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Draw its diagram in `src/content/systems.ts` and add it to `systems` at the bottom. Boxes are `[x, y, width, height]`, and `flows` lists the steps the diagram plays through. The comment at the top of that file explains the arrows.
+2. Copy an entry in `caseStudies`, set `system` to the diagram's name, and choose a `slug`, which becomes the page address.
 
-## Deploy on Vercel
+### Replace the resume
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Save it as `public/assets/Yagna_Patel_Resume.pdf`. The download links appear only when that file exists.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Where things are
+
+| Folder | What it holds |
+| --- | --- |
+| `src/content` | Words and diagram data |
+| `src/components` | Page sections |
+| `src/app` | Pages, colours and type |
+| `src/assets` | Images used by the page |
+| `public` | Files served as they are: the resume and the picture shown when a link is shared |
+
+GitHub Pages serves the site from `/my_portfolio`. That is set in `next.config.ts` for production builds only.

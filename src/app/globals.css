@@ -1,172 +1,204 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-inter);
-  --font-heading: var(--font-outfit);
+@custom-variant dark (&:where(.dark, .dark *));
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  
-  --color-primary: var(--primary);
-  --color-secondary: var(--secondary);
+@theme inline {
+  --font-sans: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
   --color-accent: var(--accent);
 }
 
-@custom-variant dark (&:where(.dark, .dark *));
-
-html {
-  scroll-behavior: smooth;
+/*
+ * The site has three grounds: paper, cobalt and ink. Each sets the same variables,
+ * so any component works on any of them. On a printed page they are all paper.
+ */
+.tone-paper,
+.tone-cobalt,
+.tone-ink {
+  --bg: #ffffff;
+  --fg: #090b12;
+  --soft: #555c6b;
+  --line: #dde1ea;
+  --accent: #1532e0;
+  --node: #f3f5fb;
+  --node-line: #aab4d0;
+  --wire: #8592b8;
+  --lit: #1532e0;
+  --lit-fg: #ffffff;
+  --lit-soft: #d3dbff;
+  background: var(--bg);
+  color: var(--fg);
 }
-
-:root {
-  /* Light Mode */
-  --background: #fafafa;
-  --foreground: #171717;
-  
-  --primary: #6366f1; 
-  --secondary: #ec4899; 
-  --accent: #818cf8;
-
-  --spotlight-color: 99, 102, 241; /* RGB of Primary for spotlight opacity manipulation */
-}
-
-.dark {
-  /* Dark Mode */
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  
-  --primary: #818cf8;
-  --secondary: #f472b6;
-  --accent: #6366f1;
-  
-  --spotlight-color: 255, 255, 255; /* White spotlight in dark mode */
-}
-
-/* Glassmorphism Utilities */
-@layer utilities {
-  .glass {
-    @apply bg-white/10 backdrop-blur-lg border border-white/20;
+@media screen {
+  .tone-cobalt {
+    --bg: #1532e0;
+    --fg: #ffffff;
+    --soft: #d0d8ff;
+    --line: #4a63f0;
+    --accent: #ffffff;
+    --node: #2743ea;
+    --node-line: #8c9dfc;
+    --wire: #97a6ff;
+    --lit: #ffffff;
+    --lit-fg: #0b1f9e;
+    --lit-soft: #3a4db8;
   }
-  .glass-dark {
-    @apply bg-black/30 backdrop-blur-md border border-white/10;
+  .tone-ink,
+  .dark .tone-paper {
+    --fg: #f3f5fb;
+    --soft: #a2abbe;
+    --line: #252b3b;
+    --accent: #93a4ff;
+    --node-line: #465070;
+    --wire: #5b678c;
+    --lit: #3f5bff;
+    --lit-fg: #ffffff;
+    --lit-soft: #ffffff;
   }
-  .glass-card {
-    @apply bg-white/50 dark:bg-black/50 backdrop-blur-md border border-gray-200 dark:border-gray-800 shadow-xl;
+  .tone-ink {
+    --bg: #090b12;
+    --node: #131826;
+  }
+  .dark .tone-paper {
+    --bg: #0d101a;
+    --node: #161b2a;
+  }
+  .dark .tone-ink {
+    --bg: #05060b;
   }
 }
 
-/* Glitch Effect */
-.glitch {
-  position: relative;
+@layer base {
+  html {
+    /* Keeps keyboard focus clear of the header when it slides in. */
+    scroll-padding-top: 88px;
+  }
+  /* SiteHeader sets this when someone follows a link within the page. */
+  html[data-glide] {
+    scroll-behavior: smooth;
+  }
+  /* Sections have room at the top already, so menu links go right to their edge. */
+  :where(section, article)[id] {
+    scroll-margin-top: -88px;
+  }
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    /* This typeface joins "ti" and "tt" into one shape, which slows reading. */
+    font-variant-ligatures: no-common-ligatures;
+    overflow-x: clip;
+  }
+  a {
+    text-underline-offset: 0.22em;
+    text-decoration-thickness: 1px;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
 }
 
-.glitch::before,
-.glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1760px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 3.6vw, 56px);
+  }
+  .band {
+    padding-block: clamp(72px, 9vw, 152px);
+  }
+  .display {
+    font-stretch: 125%;
+    font-weight: 640;
+    letter-spacing: -0.036em;
+    line-height: 0.96;
+    text-wrap: balance;
+  }
+  .heading {
+    font-stretch: 112%;
+    font-weight: 600;
+    letter-spacing: -0.022em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .section-title {
+    font-size: clamp(min(12.4vw, 2.5rem), 5.4vw, 5rem);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    min-height: 50px;
+    padding-inline: 24px;
+    border-radius: 6px;
+    border: 1.5px solid var(--accent);
+    font-weight: 580;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .button-solid,
+  .button:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .button-solid:hover {
+    background: transparent;
+    color: var(--accent);
+  }
+  .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    text-decoration-line: underline;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
-.glitch::before {
-  left: 2px;
-  text-shadow: -1px 0 #ff00c1;
-  clip-path: inset(44% 0 61% 0);
-  animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+@media print {
+  .button {
+    display: none;
+  }
+}
+[data-paused] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-glide] {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.glitch::after {
-  left: -2px;
-  text-shadow: -1px 0 #00fff9;
-  clip-path: inset(54% 0 10% 0);
-  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
 }
-
-@keyframes glitch-anim-1 {
-  0% { clip-path: inset(20% 0 80% 0); }
-  20% { clip-path: inset(60% 0 10% 0); }
-  40% { clip-path: inset(40% 0 50% 0); }
-  60% { clip-path: inset(80% 0 5% 0); }
-  80% { clip-path: inset(10% 0 70% 0); }
-  100% { clip-path: inset(30% 0 40% 0); }
-}
-
-@keyframes glitch-anim-2 {
-  0% { clip-path: inset(25% 0 50% 0); }
-  20% { clip-path: inset(70% 0 30% 0); }
-  40% { clip-path: inset(10% 0 20% 0); }
-  60% { clip-path: inset(50% 0 40% 0); }
-  80% { clip-path: inset(30% 0 10% 0); }
-  100% { clip-path: inset(60% 0 60% 0); }
-}
-
-body {
-  font-family: var(--font-sans);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(var(--background), 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(var(--primary), 0.5);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--primary), 0.8);
-}
-
-/* Custom Selection */
-::selection {
-  background: rgba(var(--primary), 0.3);
-  color: var(--foreground);
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-}
-
-/* Chaos Mode Glitch Effects */
-.chaos-mode-active main {
-  filter: blur(2px) contrast(1.2);
-  transform-origin: center;
-  animation: shake 0.2s infinite, glitch-color 1s infinite;
-}
-
-@keyframes shake {
-  0% { transform: translate(1px, 1px) rotate(0deg); }
-  10% { transform: translate(-1px, -2px) rotate(-1deg); }
-  20% { transform: translate(-3px, 0px) rotate(1deg); }
-  30% { transform: translate(3px, 2px) rotate(0deg); }
-  40% { transform: translate(1px, -1px) rotate(1deg); }
-  50% { transform: translate(-1px, 2px) rotate(-1deg); }
-  60% { transform: translate(-3px, 1px) rotate(0deg); }
-  70% { transform: translate(3px, 1px) rotate(-1deg); }
-  80% { transform: translate(-1px, -1px) rotate(1deg); }
-  90% { transform: translate(1px, 2px) rotate(0deg); }
-  100% { transform: translate(1px, -2px) rotate(-1deg); }
-}
-
-@keyframes glitch-color {
-    0% { filter: hue-rotate(0deg); }
-    50% { filter: hue-rotate(90deg); }
-    100% { filter: hue-rotate(0deg); }
-}
-
-.chaos-mode-active button,
-.chaos-mode-active a {
-    pointer-events: none; /* Disable interaction during chaos */
-    cursor: not-allowed;
+@keyframes speak {
+  from {
+    transform: scaleY(0.55);
+  }
 }

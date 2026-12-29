@@ -1,0 +1,57 @@
+.keys {
+  width: 100%;
+  height: auto;
+}
+.left {
+  stop-color: #232b42;
+}
+.right {
+  stop-color: #161c2d;
+}
+.top {
+  fill: #2d3652;
+  stroke: #56618a;
+  stroke-width: 1.5;
+  animation: light 6s ease-in-out infinite;
+}
+.shadow {
+  fill: #000;
+  opacity: 0.35;
+}
+.legend {
+  fill: #fff;
+  font-stretch: 112%;
+  font-weight: 640;
+}
+.key {
+  animation: press 6s ease-in-out infinite;
+}
+@keyframes press {
+  0%,
+  14%,
+  100% {
+    transform: none;
+  }
+  5% {
+    transform: translateY(18px);
+  }
+}
+@keyframes light {
+  0%,
+  60%,
+  100% {
+    fill: #2d3652;
+    stroke: #56618a;
+  }
+  5%,
+  45% {
+    fill: #3f5bff;
+    stroke: #93a4ff;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top {
+    fill: #3f5bff;
+    stroke: #93a4ff;
+  }
+}

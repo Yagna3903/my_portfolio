@@ -1,44 +1,29 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { FiMail, FiLinkedin, FiGithub } from "react-icons/fi";
-import { SpotlightCard } from "@/components/SpotlightCard";
+import { FiArrowUpRight } from "react-icons/fi";
+import { profile } from "@/content/portfolio";
+import { FlowField } from "./FlowField";
+import { ResumeLink } from "./ResumeLink";
 
 export function Contact() {
-    return (
-        <section id="contact" className="py-16 md:py-24 px-6">
-            <div className="max-w-4xl mx-auto text-center">
-                <div className="mb-12">
-                    <p className="text-primary font-medium mb-2">Get in Touch</p>
-                    <h2 className="text-4xl md:text-5xl font-bold font-heading">Contact Me</h2>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                    {/* Email */}
-                    <a href="mailto:yagna.pattel@gmail.com" className="block h-full">
-                        <SpotlightCard className="h-full px-6 py-12 flex flex-col items-center justify-center gap-6 rounded-2xl transition-all hover:-translate-y-2 group border border-neutral-200 dark:border-neutral-800">
-                            <FiMail size={48} className="text-foreground/80 group-hover:text-primary transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(var(--primary),0.6)]" />
-                            <span className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">Email Me</span>
-                        </SpotlightCard>
-                    </a>
-
-                    {/* LinkedIn */}
-                    <a href="https://www.linkedin.com/in/yagna--patel" target="_blank" rel="noreferrer" className="block h-full">
-                        <SpotlightCard className="h-full px-6 py-12 flex flex-col items-center justify-center gap-6 rounded-2xl transition-all hover:-translate-y-2 group border border-neutral-200 dark:border-neutral-800">
-                            <FiLinkedin size={48} className="text-foreground/80 group-hover:text-primary transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(var(--primary),0.6)]" />
-                            <span className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">LinkedIn</span>
-                        </SpotlightCard>
-                    </a>
-
-                    {/* GitHub */}
-                    <a href="https://github.com/Yagna3903" target="_blank" rel="noreferrer" className="block h-full">
-                        <SpotlightCard className="h-full px-6 py-12 flex flex-col items-center justify-center gap-6 rounded-2xl transition-all hover:-translate-y-2 group border border-neutral-200 dark:border-neutral-800">
-                            <FiGithub size={48} className="text-foreground/80 group-hover:text-primary transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_15px_rgba(var(--primary),0.6)]" />
-                            <span className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors">GitHub</span>
-                        </SpotlightCard>
-                    </a>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section id="contact" className="tone-cobalt relative isolate overflow-hidden">
+      <FlowField around={{ x: 0.5, y: 0.52, rx: 0.6, ry: 0.74 }} className="absolute inset-0 -z-10 h-full w-full" />
+      <div className="wrap pt-[clamp(96px,12vw,200px)] pb-8">
+        <div className="w-fit" data-obstacle>
+          <h2 className="display section-title">Contact</h2>
+          <a href={`mailto:${profile.email}`} className="heading mt-[clamp(10px,2vw,32px)] inline-block py-2.5 text-[clamp(min(7vw,1.35rem),5.4vw,5.2rem)] underline decoration-[0.045em] underline-offset-[0.16em] hover:decoration-[0.08em]">
+            {profile.email}
+          </a>
+          <p className="mt-6 flex flex-wrap gap-x-9 gap-y-1 text-[1.15rem]">
+            <a className="link" href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <FiArrowUpRight aria-hidden /></a>
+            <a className="link" href={profile.github} target="_blank" rel="noreferrer">GitHub <FiArrowUpRight aria-hidden /></a>
+            <ResumeLink />
+          </p>
+        </div>
+        <footer className="mt-[clamp(96px,12vw,200px)] flex flex-wrap justify-between gap-x-8 gap-y-1 text-soft" data-quiet>
+          <span>{profile.firstName} {profile.lastName}, {profile.title}</span>
+          <span>{profile.location}</span>
+        </footer>
+      </div>
+    </section>
+  );
 }
